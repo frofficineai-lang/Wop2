@@ -1380,7 +1380,7 @@ Stato: ${a.status||'—'}${a.notes?'\nNote: '+a.notes:''}`;for(let c=first;c<=la
 
   /* ===== v5.8 · Negozi: FTE medio annuo, consegne settimanali (file stock AI+PE), pronostico smaltimento ferie ===== */
   const STORE_REGISTRY=(()=>{try{return JSON.parse(document.getElementById('store-registry').textContent)}catch{return{stores:[]}}})();
-  const STORE_DEFAULT_SETTINGS={hoursPerFte:40,ferieEndDate:'2026-12-31',shareGreen:15,shareYellow:7,shareRed:0,accrualPerFteMonth:14.4,includeAccrual:true,deliveryAlert:150,deliveryCritical:250,minutesPerPiece:2,perFteAlertPct:10,perFteCriticalPct:25,ocePct:15.1,moveMinutesPerPiece:2,piecesPerCollo:50,hourPressure:{Consegne:[2,6,9.5,17.5],Visual:[0.25,1.2],'Movimentazione Merce':[3,8],CRM:[0.1,1.7,3]}};
+  const STORE_DEFAULT_SETTINGS={hoursPerFte:40,ferieEndDate:'2026-12-31',shareGreen:15,shareYellow:7,shareRed:0,accrualPerFteMonth:14.4,includeAccrual:true,deliveryAlert:150,deliveryCritical:250,minutesPerPiece:2,perFteAlertPct:10,perFteCriticalPct:25,ocePct:15.1,moveMinutesPerPiece:2,piecesPerCollo:50,hourPressure:{Consegne:[2,6,9.5,17.5],Visual:[1,5],'Movimentazione Merce':[3,8],CRM:[0.1,1.7,3]}};
   const VISUAL_POSES=['dritto','passo','incrocio','seduto','busto'];
   const VISUAL_TIME_ITEMS=[['dritto','Manichino dritto'],['passo','Manichino passo'],['incrocio','Manichino incrocio'],['seduto','Manichino seduto'],['busto','Busto (N.B.)'],['tstand','T-stand'],['tavolo','Tavolo'],['prezzi','Prezzi vetrina (per vetrina)'],['modulo120','Modulo parete 120'],['modulo60','Modulo parete 60']];
   const VISUAL_DEFAULT_TIMES={cambio:{dritto:17.8,passo:20,incrocio:24,seduto:22,busto:17.8,tstand:11.2,tavolo:33,prezzi:5,modulo120:30,modulo60:20.3},refresh:{dritto:8.9,passo:10,incrocio:12,seduto:11,busto:8.9,tstand:5.6,tavolo:16.5,prezzi:5,modulo120:15,modulo60:10.2},waContact:1.3};
@@ -1588,7 +1588,7 @@ const map=new Map();Object.keys(STOCK_SEASONS).forEach(season=>storeSeasonSeries
   const HOUR_LOGIC_FROM=2027;
   const HOUR_PRESSURE_LEVELS={Consegne:[1,3,6,9,12],Visual:[1,3,6],'Movimentazione Merce':[1,3,6],CRM:[0,1,3,6]};
   const HOUR_PRESSURE_LABELS={Consegne:'Stoccaggio consegne',Visual:'Visual','Movimentazione Merce':'Movimentazione merce',CRM:'WhatsApp selling'};
-  const HOUR_PRESSURE_DEFAULT={Consegne:[2,6,9.5,17.5],Visual:[0.25,1.2],'Movimentazione Merce':[3,8],CRM:[0.1,1.7,3]};
+  const HOUR_PRESSURE_DEFAULT={Consegne:[2,6,9.5,17.5],Visual:[1,5],'Movimentazione Merce':[3,8],CRM:[0.1,1.7,3]};
   let hourPressureCache={},hourPressureSig='';
   function hourPressureThresholds(cat){const t=storeSettings()?.hourPressure?.[cat],d=HOUR_PRESSURE_DEFAULT[cat];return Array.isArray(t)&&t.length===d.length&&t.every(v=>Number.isFinite(+v))?t.map(Number):d}
   function hourPressureLevel(cat,pct){const lv=HOUR_PRESSURE_LEVELS[cat],th=hourPressureThresholds(cat);let l=lv[0];th.forEach((t,i)=>{if(pct>=t)l=lv[i+1]});return l}
