@@ -549,7 +549,7 @@ if(document.documentElement.classList.contains('wop-store-read-only')&&!/script\
       <section class="view" id="view-economics">
         <div class="page-head"><div><h2>Analisi economica</h2><p>Costo delle attività operative dei negozi: ore stimate × costo lavorativo medio.</p></div></div>
         <div class="card panel cost-panel" id="costPanel">
-          <div class="panel-head"><div><h3>Costo attività operative</h3><small>Ore stimate dei negozi selezionati (di base tutti i negozi aperti) per consegne (stoccaggio), Visual, WhatsApp selling e movimentazione merce × costo lavorativo medio fisso di <b id="costRateLabel">€ 18,62</b>/h. Impatto = ore attività ÷ ore lavorate (Snowflake) delle stesse settimane. Solo settimane concluse.</small></div></div>
+          <div class="panel-head"><div><h3>Costo attività operative</h3><small>Ore stimate dei negozi selezionati (di base tutti i negozi aperti) per consegne (stoccaggio), Visual, WhatsApp selling e movimentazione merce × costo lavorativo medio fisso di <b id="costRateLabel">€ 24,20</b>/h. Impatto = ore attività ÷ ore lavorate (Snowflake) delle stesse settimane. Solo settimane concluse.</small></div></div>
           <div class="filters cost-filters"><div class="field"><label>Anno</label><div class="multi-filter" id="costYearFilter"></div></div><div class="field"><label>Mese</label><div class="multi-filter" id="costMonthFilter"></div></div><div class="field"><label>Settimana</label><div class="multi-filter" id="costWeekFilter"></div></div><div class="field"><label>Distretto</label><div class="multi-filter" id="costDmFilter"></div></div><div class="field"><label>Negozio</label><div class="multi-filter cost-shop-filter" id="costShopFilter"></div></div><div class="cost-period" id="costPeriod"></div></div>
           <div class="grid kpis" id="costKpis"></div>
           <div class="grid two-col">
@@ -918,7 +918,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     costCache=null;if($('#view-economics')?.classList.contains('active')){renderCostPanel();renderProdPanel()}
   }
   /* Costo attività operative (Dashboard): ore di rete per attività × costo lavorativo medio fisso */
-  const COST_RATE=18.62,COST_ACTS=[['st','Consegne (stoccaggio)'],['vis','Visual'],['wa','WhatsApp selling'],['mov','Movimentazione merce']];
+  const COST_RATE=24.20,COST_ACTS=[['st','Consegne (stoccaggio)'],['vis','Visual'],['wa','WhatsApp selling'],['mov','Movimentazione merce']];
   let costFilter={years:null,months:null,weeks:null,dms:null,shops:null},costCache=null;
   function fmtG(v,d=1){const [i,f]=Math.abs(Number(v||0)).toFixed(d).split('.');return (Number(v)<0?'-':'')+i.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(f?','+f:'')}
   function eur(v,d=0){return '€ '+fmtG(v,d)}
