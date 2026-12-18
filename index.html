@@ -470,15 +470,29 @@ if(document.documentElement.classList.contains('wop-store-read-only')&&!/script\
     .cost-table .cost-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
     .cost-table tr.cost-total td{font-weight:800;border-top:2px solid var(--line)}
     .cost-table tr.cost-worked td{color:var(--muted)}
-    .prod-table th.grp{text-align:center;border-bottom:1px solid var(--line)}
+    .prod-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+    .prod-table col.c-name{width:24%}.prod-table col.c-inc{width:13%}.prod-table col.c-pct{width:8%}
+    .prod-table th{position:static;background:#edf2f5;color:#415364;vertical-align:bottom;white-space:normal;line-height:1.25;padding:9px 10px}
     .prod-table th.num{text-align:right}
-    .prod-table thead tr:nth-child(2) th{top:37px}
-    .prod-table td{white-space:nowrap}
-    .prod-table tr.prod-dm{cursor:pointer;background:#f7f9fb}
-    .prod-table tr.prod-dm:hover{background:#eef3f7}
-    .prod-table tr.prod-shop td:first-child{padding-left:30px}
-    .prod-table .prod-caret{display:inline-block;width:16px;color:var(--muted)}
-    .prod-table tr.prod-total td{font-weight:800;border-top:2px solid var(--line)}
+    .prod-table tr.prod-h1 th.grp{text-align:center;vertical-align:middle;border-bottom:1px solid #d5dee6;border-left:2px solid #fff}
+    .prod-table tr.prod-h1 th.grp span{font-weight:600;text-transform:none;letter-spacing:0}
+    .prod-table tr.prod-h1 th[rowspan]{vertical-align:middle}
+    .prod-table tr.prod-h2 th{font-size:10.5px}
+    .prod-table th.gs,.prod-table td.gs{border-left:2px solid #e3e9ef}
+    .prod-table th.rate{color:var(--navy)}
+    .prod-table td{white-space:nowrap;text-align:right;padding:9px 10px;font-size:13px}
+    .prod-table td:first-child{text-align:left;overflow:hidden;text-overflow:ellipsis}
+    .prod-table td.rate{background:rgba(35,116,165,.05);font-weight:750;color:var(--navy)}
+    .prod-table td.pct{color:var(--muted);font-size:12px}
+    .prod-table td small{font-size:11px;font-weight:500;margin-left:4px}
+    .prod-table tr.prod-dm td{cursor:pointer;background:#f7f9fb;font-weight:650}
+    .prod-table tr.prod-dm td.rate{background:#eef4f9}
+    .prod-table tr.prod-dm:hover td{background:#eef3f7}
+    .prod-table tr.prod-shop td{font-size:12.5px}
+    .prod-table tr.prod-shop td:first-child{padding-left:32px}
+    .prod-table .prod-caret{display:inline-block;width:16px;color:var(--muted);font-size:11px}
+    .prod-table tr.prod-total td{font-weight:800;border-top:2px solid #c9d4dd;background:#fff}
+    .prod-table tr.prod-total td.rate{background:#eef4f9}
     @media (max-width:760px){.cost-period{margin-left:0;width:100%}}
     @media screen and (min-width:1400px){#view-calendar .timeline{--label-w:154px;--day-w:25px}}
     @media screen and (min-width:1800px){#view-calendar .timeline{--label-w:165px;--day-w:27px}}
@@ -561,7 +575,7 @@ if(document.documentElement.classList.contains('wop-store-read-only')&&!/script\
           <div class="panel-head"><div><h3>Produttività netta oraria</h3><small>Incassato negozio (Snowflake, lordo IVA) diviso per le ore totali lavorate e per le ore di vendita, cioè ore totali meno ore operative (stoccaggio consegne, Visual, WhatsApp selling, movimentazione merce). Solo settimane concluse con incassato e ore lavorate. Clicca un distretto per vedere i negozi.</small></div><button class="btn small" type="button" id="prodToggleAll">Espandi tutti</button></div>
           <div class="filters cost-filters"><div class="field"><label>Anno</label><div class="multi-filter" id="prodYearFilter"></div></div><div class="field"><label>Mese</label><div class="multi-filter" id="prodMonthFilter"></div></div><div class="field"><label>Settimana</label><div class="multi-filter" id="prodWeekFilter"></div></div><div class="field"><label>Distretto</label><div class="multi-filter" id="prodDmFilter"></div></div><div class="field"><label>Negozio</label><div class="multi-filter cost-shop-filter" id="prodShopFilter"></div></div><div class="cost-period" id="prodPeriod"></div></div>
           <div class="grid kpis" id="prodKpis"></div>
-          <div class="table-wrap"><table class="data-table prod-table"><thead><tr><th rowspan="2">Distretto / negozio</th><th rowspan="2" class="num">Incassato negozio</th><th colspan="2" class="grp">Ore totali</th><th rowspan="2" class="num">Ore operative</th><th colspan="2" class="grp">Ore vendita (totali − operative)</th></tr><tr><th class="num">Numero ore</th><th class="num">Incassato / ore totali</th><th class="num">Numero ore</th><th class="num">Incassato / ore vendita</th></tr></thead><tbody id="prodTable"></tbody></table></div>
+          <div class="table-wrap"><table class="data-table prod-table"><colgroup><col class="c-name"><col class="c-inc"><col><col class="c-rate"><col><col class="c-pct"><col><col class="c-rate"></colgroup><thead><tr class="prod-h1"><th rowspan="2" class="first">Distretto / negozio</th><th rowspan="2" class="num">Incassato negozio</th><th colspan="2" class="grp">Ore totali</th><th colspan="2" class="grp">Ore operative</th><th colspan="2" class="grp">Ore vendita <span>(totali − operative)</span></th></tr><tr class="prod-h2"><th class="num gs">Numero ore</th><th class="num rate">Incassato / ora</th><th class="num gs">Numero ore</th><th class="num">% su totali</th><th class="num gs">Numero ore</th><th class="num rate">Incassato / ora</th></tr></thead><tbody id="prodTable"></tbody></table></div>
         </div>
       </section>
 
@@ -950,16 +964,16 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   let prodFilter={years:null,months:null,weeks:null,dms:null,shops:null},prodOpen=new Set(),prodLast=null;
   function renderProdPanel(){const host=$('#prodPanel');if(!host)return;
     let cd;try{cd=costStoreData()}catch(e){console.warn('Produttività non calcolata',e);cd={per:[]}}
-    const clear=msg=>{$('#prodPeriod').textContent='';$('#prodKpis').innerHTML='';$('#prodTable').innerHTML=`<tr><td colspan="7" class="store-muted" style="padding:20px">${msg}</td></tr>`;prodLast=null};
+    const clear=msg=>{$('#prodPeriod').textContent='';$('#prodKpis').innerHTML='';$('#prodTable').innerHTML=`<tr><td colspan="8" class="store-muted" style="padding:20px;text-align:left">${msg}</td></tr>`;prodLast=null};
     if(!cd.per.some(p=>[...p.m.values()].some(o=>o.sales))){ecoFilterSelect('prod',prodFilter,cd,renderProdPanel,()=>false);clear('Incassato non ancora caricato: arriva con il file ore lavorate da Snowflake (foglio «Incassato settimanale»).');return}
     const f=ecoFilterSelect('prod',prodFilter,cd,renderProdPanel,o=>o.sales!==0&&o.hours>0);if(f.empty){clear('Nessuna settimana con incassato e ore lavorate.');return}
     const {sel,stores}=f;if(!sel.length||!stores.length){clear('Nessuna settimana o nessun negozio selezionato.');return}
     const agg=list=>{const t={inc:0,hours:0,op:0};list.forEach(p=>sel.forEach(k=>{const o=p.m.get(k);if(!o||!(o.hours>0))return;t.inc+=o.sales;t.hours+=o.hours;t.op+=o.st+o.vis+o.wa+o.mov}));t.sale=t.hours-t.op;t.ph=t.hours?t.inc/t.hours:null;t.ps=t.sale>0?t.inc/t.sale:null;return t};
     const dms=[...new Map(stores.map(p=>[String(p.s.dm),p.s.dmName||p.s.dm])).entries()].sort((a,b)=>String(a[1]).localeCompare(String(b[1]))).map(([dm,name])=>{const list=stores.filter(p=>String(p.s.dm)===dm).sort((a,b)=>a.s.name.localeCompare(b.s.name));return{dm,name,t:agg(list),shops:list.map(p=>({p,t:agg([p])}))}}),N=agg(stores);
     prodLast={dms,N};$('#prodPeriod').textContent=f.period;
-    const eh=v=>v==null?'—':eur(v,2),cells=t=>`<td class="num">${eur(t.inc)}</td><td class="num">${fmtG(t.hours,1)}</td><td class="num"><b>${eh(t.ph)}</b></td><td class="num">${fmtG(t.op,1)} <small class="store-muted">${t.hours?fmt(t.op/t.hours*100,1)+'%':''}</small></td><td class="num">${fmtG(t.sale,1)}</td><td class="num"><b>${eh(t.ps)}</b></td>`;
+    const eh=v=>v==null?'—':eur(v,2),cells=t=>`<td>${eur(t.inc)}</td><td class="gs">${fmtG0(t.hours)}</td><td class="rate">${eh(t.ph)}</td><td class="gs">${fmtG0(t.op)}</td><td class="pct">${t.hours?fmt(t.op/t.hours*100,1)+'%':'—'}</td><td class="gs">${fmtG0(t.sale)}</td><td class="rate">${eh(t.ps)}</td>`;
     $('#prodKpis').innerHTML=[['Incassato negozi',eur(N.inc),`${sel.length} settiman${sel.length===1?'a':'e'} · ${stores.length} negoz${stores.length===1?'io':'i'}`,'#2374a5'],['Produttività su ore totali',eh(N.ph)+'/h',`${fmtG0(N.hours)} h lavorate`,'#7b8794'],['Ore operative',fmtG0(N.op)+' h',N.hours?fmt(N.op/N.hours*100,1)+'% delle ore totali':'','#f2994a'],['Produttività netta (ore vendita)',eh(N.ps)+'/h',`${fmtG0(N.sale)} h di vendita · ${N.ph&&N.ps?'+'+fmt((N.ps/N.ph-1)*100,1)+'% sulle ore totali':''}`,'#2f9e70']].map(x=>`<div class="card kpi" style="--tone:${x[3]}"><div class="label">${x[0]}</div><div class="value">${x[1]}</div><div class="sub">${x[2]}</div></div>`).join('');
-    $('#prodTable').innerHTML=dms.map(d=>{const open=prodOpen.has(d.dm);return `<tr class="prod-dm" data-prod-dm="${esc(d.dm)}"><td><span class="prod-caret">${open?'▾':'▸'}</span><b>${esc(d.name)}</b> <small class="store-muted">${d.shops.length} negoz${d.shops.length===1?'io':'i'}</small></td>${cells(d.t)}</tr>`+(open?d.shops.map(x=>`<tr class="prod-shop"><td>${esc(x.p.s.name)} <small class="store-muted">${esc(x.p.s.code)}</small></td>${cells(x.t)}</tr>`).join(''):'')}).join('')+`<tr class="prod-total"><td>Totale rete selezionata</td>${cells(N)}</tr>`;
+    $('#prodTable').innerHTML=dms.map(d=>{const open=prodOpen.has(d.dm);return `<tr class="prod-dm" data-prod-dm="${esc(d.dm)}"><td><span class="prod-caret">${open?'▾':'▸'}</span>${esc(d.name)}<small class="store-muted">${d.shops.length} negoz${d.shops.length===1?'io':'i'}</small></td>${cells(d.t)}</tr>`+(open?d.shops.map(x=>`<tr class="prod-shop"><td title="${esc(x.p.s.name)} · ${esc(x.p.s.code)}">${esc(x.p.s.name)}<small class="store-muted">${esc(x.p.s.code)}</small></td>${cells(x.t)}</tr>`).join(''):'')}).join('')+`<tr class="prod-total"><td>Totale rete selezionata</td>${cells(N)}</tr>`;
     $$('[data-prod-dm]',$('#prodTable')).forEach(tr=>tr.onclick=()=>{const k=tr.dataset.prodDm;prodOpen.has(k)?prodOpen.delete(k):prodOpen.add(k);renderProdPanel()});
     const all=dms.every(d=>prodOpen.has(d.dm)),btn=$('#prodToggleAll');if(btn){btn.textContent=all?'Comprimi tutti':'Espandi tutti';btn.onclick=()=>{if(all)prodOpen.clear();else dms.forEach(d=>prodOpen.add(d.dm));renderProdPanel()}}}
   function prodExportRows(){if(!prodLast)return[];const r=t=>[Math.round(t.inc),Math.round(t.hours*10)/10,t.ph==null?null:Math.round(t.ph*100)/100,Math.round(t.op*10)/10,Math.round(t.sale*10)/10,t.ps==null?null:Math.round(t.ps*100)/100];return[...prodLast.dms.flatMap(d=>[[d.name,'',...r(d.t)],...d.shops.map(x=>['',x.p.s.name+' · '+x.p.s.code,...r(x.t)])]),['Totale rete selezionata','',...r(prodLast.N)]]}
