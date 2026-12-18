@@ -458,6 +458,7 @@ if(document.documentElement.classList.contains('wop-store-read-only')&&!/script\
       .cost-chart{min-height:240px;position:relative}
       .cost-chart svg{width:100%;height:auto;display:block}
       .cost-table td,.cost-table th{white-space:nowrap}
+      .cost-table th.num{text-align:right}
       .cost-table .cost-dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:-1px}
       .cost-table tr.cost-total td{font-weight:800;border-top:2px solid var(--line)}
       .cost-table tr.cost-worked td{color:var(--muted)}
@@ -529,7 +530,7 @@ if(document.documentElement.classList.contains('wop-store-read-only')&&!/script\
           <div class="card panel"><div class="panel-head"><h3>Lettura manageriale</h3><small>Generata dai dati filtrati</small></div><div id="insights"></div></div>
         </div>
         <div class="card panel cost-panel" id="costPanel" style="margin-top:16px">
-          <div class="panel-head"><div><h3>Costo attività operative</h3><small>Ore stimate di rete (tutti i negozi aperti) per consegne (stoccaggio), Visual, WhatsApp selling e movimentazione merce × costo lavorativo medio fisso di <b id="costRateLabel">€ 18,62</b>/h. Impatto = ore attività ÷ ore lavorate (Snowflake) delle stesse settimane.</small></div></div>
+          <div class="panel-head"><div><h3>Costo attività operative</h3><small>Ore stimate di rete (tutti i negozi aperti) per consegne (stoccaggio), Visual, WhatsApp selling e movimentazione merce × costo lavorativo medio fisso di <b id="costRateLabel">€ 18,62</b>/h. Impatto = ore attività ÷ ore lavorate (Snowflake) delle stesse settimane. Solo settimane concluse.</small></div></div>
           <div class="filters cost-filters"><div class="field"><label>Anno</label><select id="costYear"></select></div><div class="field"><label>Mese</label><select id="costMonth"></select></div><div class="field"><label>Settimana</label><select id="costWeek"></select></div><div class="cost-period" id="costPeriod"></div></div>
           <div class="grid kpis" id="costKpis"></div>
           <div class="grid two-col">
@@ -904,7 +905,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     return m}
   function renderCostPanel(){const host=$('#costPanel');if(!host)return;const monthNamesIt=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
     let data;try{data=costWeeklyData()}catch(e){console.warn('Costo attività non calcolato',e);data=new Map()}
-    const keys=[...data.keys()].filter(k=>{const o=data.get(k);return o.st+o.vis+o.wa+o.mov+o.hours>0}).sort(),years=[...new Set(keys.map(k=>k.slice(0,4)))].sort((a,b)=>b-a);
+    const curW=weekKeyOf(isoDate(new Date())),keys=[...data.keys()].filter(k=>{const o=data.get(k);return k<curW&&o.st+o.vis+o.wa+o.mov+o.hours>0}).sort(),years=[...new Set(keys.map(k=>k.slice(0,4)))].sort((a,b)=>b-a);
     if(!years.length){$('#costYear').innerHTML='<option>—</option>';$('#costMonth').innerHTML='<option>Tutti</option>';$('#costWeek').innerHTML='<option>Tutte</option>';$('#costPeriod').textContent='';$('#costKpis').innerHTML='';$('#costLegend').innerHTML='';$('#costChart').innerHTML='<p class="store-muted" style="padding:20px">Nessun dato: servono ore lavorate e consegne caricate nella sezione Negozi.</p>';$('#costTable').innerHTML='';return}
     if(!years.includes(costFilter.year))costFilter.year=years[0];const yk=keys.filter(k=>k.startsWith(costFilter.year)),months=[...new Set(yk.map(costWeekMonth))].sort((a,b)=>a-b);
     if(costFilter.month!=='all'&&!months.includes(+costFilter.month))costFilter.month='all';const mk=yk.filter(k=>costFilter.month==='all'||costWeekMonth(k)===+costFilter.month);
