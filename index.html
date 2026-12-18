@@ -481,7 +481,9 @@ if(document.documentElement.classList.contains('wop-store-read-only')&&!/script\
     .prod-table th.gs,.prod-table td.gs{border-left:2px solid #e3e9ef}
     .prod-table th.rate{color:var(--navy)}
     .prod-table td{white-space:nowrap;text-align:right;padding:9px 10px;font-size:13px}
-    .prod-table td:first-child{text-align:left;overflow:hidden;text-overflow:ellipsis}
+    .prod-table td:first-child{text-align:left;white-space:normal;line-height:1.3}
+    .prod-table td:first-child small{display:block;margin-left:0;margin-top:1px}
+    .prod-table tr.prod-dm td:first-child small{display:inline;margin-left:6px}
     .prod-table td.rate{background:rgba(35,116,165,.05);font-weight:750;color:var(--navy)}
     .prod-table td.pct{color:var(--muted);font-size:12px}
     .prod-table td small{font-size:11px;font-weight:500;margin-left:4px}
@@ -490,6 +492,7 @@ if(document.documentElement.classList.contains('wop-store-read-only')&&!/script\
     .prod-table tr.prod-dm:hover td{background:#eef3f7}
     .prod-table tr.prod-shop td{font-size:12.5px}
     .prod-table tr.prod-shop td:first-child{padding-left:32px}
+    .prod-table tr.prod-dm td:first-child{padding-left:10px;text-indent:-16px;padding-left:26px}
     .prod-table .prod-caret{display:inline-block;width:16px;color:var(--muted);font-size:11px}
     .prod-table tr.prod-total td{font-weight:800;border-top:2px solid #c9d4dd;background:#fff}
     .prod-table tr.prod-total td.rate{background:#eef4f9}
